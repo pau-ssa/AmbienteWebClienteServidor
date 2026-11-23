@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio jQuery | SC-502</title>
+    <link rel="stylesheet" href="./css/ort-fidelitas.css">
+    <link rel="stylesheet" href="./css/estilos.css">
+</head>
+<body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    
+    <header class="site-header">
+        <div class="container navbar">
+            <a href="#inicio" class="marca" aria-label="Ir al inicio del laboratorio">
+                <img src="img/logo-fidelitas.png" class="marca-logo" alt="Universidad Fidélitas">
+            </a>
+            <span class="curso-identificador">SC-502 · SEMANA 11</span>
+        </div>
+    </header>
+    <section class="course-header" id="inicio">
+        <div class="container hero-interior">
+            <p class="course-kicker">Universidad Fidélitas · Ambiente Web Cliente/Servidor</p>
+            <h1>Laboratorio local de jQuery</h1>
+            <p class="hero-bajada">Ocho demostraciones para comprender cómo una acción del usuario puede modificar una
+                página sin recargarla y sin utilizar servidor.</p>
+            <div class="hero-etiquetas"><span>HTML5</span><span>CSS3</span><span>jQuery 4.1.0</span><span>Sin PHP · Sin
+                AJAX</span></div>
+        </div>
+    </section>
+    <main id="contenido" class="container contenido-principal">
+        <section class="intro-laboratorio" aria-labelledby="titulo-estructura">
+            <div>
+                <p class="eyebrow">Primero, comprenda la estructura</p>
+                <h2 id="titulo-estructura">Selector + evento + acción</h2>
+                <p>jQuery permite <strong>seleccionar elementos HTML</strong>, <strong>escuchar eventos</strong> y
+                    <strong>ejecutar acciones</strong>. Cada demostración tiene un resultado observable y su código asociado en
+                    <code>js/app.js</code>.</p>
+            </div>
+            <div class="codigo-ejemplo" aria-label="Estructura básica de una interacción en jQuery">
+                <div class="codigo-titulo">Estructura de una interacción</div>
+                <pre><code>$("#miBoton").on("click", function () {
+          $("#miTexto").text("Texto actualizado");
+        });</code></pre>
+                <div class="codigo-desglose"><span><b>Selector:</b> #miBoton</span><span><b>Evento:</b>
+                        click</span><span><b>Acción:</b> text()</span></div>
+            </div>
+        </section>
+        <nav class="indice-lab" aria-label="Índice de demostraciones">
+            <a href="#ejemplo-texto">01 · Textos</a>
+            <a href="#ejemplo-entrada">02 · Entradas</a>
+            <a href="#ejemplo-listas">03 · Listas</a>
+            <a href="#ejemplo-css">04 · CSS</a>
+            <a href="#ejemplo-clases">05 · Clases</a>
+            <a href="#ejemplo-atributos">06 · Atributos</a>
+            <a href="#ejemplo-propiedades">07 · Propiedades</a>
+            <a href="#ejemplo-visibilidad">08 · Visibilidad</a>
+        </nav>
+
+        <!-- 01: Cambiar texto y contenido HTML -->
+        <section id="ejemplo-texto" class="lab-panel" aria-labelledby="titulo-texto">
+            <div class="lab-encabezado"><span class="lab-numero">01</span>
+                <div>
+                    <p class="lab-categoria">Contenido del documento</p>
+                    <h2 id="titulo-texto">Modificar texto y HTML</h2>
+                </div>
+            </div>
+            <p><code>.text()</code> asigna contenido textual; <code>.html()</code> interpreta etiquetas HTML. Utilice el segundo
+                solamente con contenido confiable.</p>
+            <div class="lab-escenario">
+                <p id="mensajeTexto" class="salida-destacada" aria-live="polite">Este mensaje todavía no ha cambiado.</p>
+                <div id="mensajeHtml" class="resultado-html">Aquí se mostrará contenido con formato.</div>
+                <div class="botonera">
+                    <button class="btn btn-primary" type="button" id="btnCambiarTexto">Cambiar texto</button>
+                    <button class="btn btn-outline" type="button" id="btnCambiarHtml">Aplicar HTML</button>
+                    <button class="btn btn-outline" type="button" id="btnConsultarServidor">Consultar Server</button>
+                </div>
+                <div id="mensajeServidor" class="resultado-html">Acá llegara desde el server.</div>
+                <div id="cargando" style="display: none;">
+                    <img src="./img/Loading.gif" alt="Cargando...." width="80">
+                    <p>Procesando solicitud</p>
+                </div>
+            </div>
+            <div class="lab-referencia">Código: <code>js/app.js</code> → DEMOSTRACIÓN 01 · Métodos: <code>.on()</code>,
+                <code>.text()</code>, <code>.html()</code></div>
+        </section>
+
+        <!-- 02: Leer lo que escribe el usuario -->
+        <section id="ejemplo-entrada" class="lab-panel" aria-labelledby="titulo-entrada">
+            <div class="lab-encabezado"><span class="lab-numero">02</span>
+                <div>
+                    <p class="lab-categoria">Entradas de datos</p>
+                    <h2 id="titulo-entrada">Leer un campo con val()</h2>
+                </div>
+            </div>
+            <p>El evento <code>input</code> se dispara cuando cambia el contenido del campo. El método <code>.val()</code>
+                obtiene su valor.</p>
+            <div class="lab-escenario">
+                <label for="nombreAlumno">Escriba su nombre</label>
+                <input id="nombreAlumno" type="text" placeholder="Por ejemplo: Andrea" autocomplete="off" maxlength="60">
+                <p id="saludo" class="salida-destacada saludo" aria-live="polite">Escriba un nombre para generar un saludo.</p>
+            </div>
+            <div class="lab-referencia">Código: <code>js/app.js</code> → DEMOSTRACIÓN 02 · Métodos: <code>.on("input")</code>,
+                <code>.val()</code>, <code>.text()</code></div>
+        </section>
+
+        <!-- 03: Agregar contenido en distintos lugares -->
+        <section id="ejemplo-listas" class="lab-panel" aria-labelledby="titulo-listas">
+            <div class="lab-encabezado"><span class="lab-numero">03</span>
+                <div>
+                    <p class="lab-categoria">Contenido dinámico</p>
+                    <h2 id="titulo-listas">Agregar al inicio o al final</h2>
+                </div>
+            </div>
+            <p><code>.append()</code> agrega al final de una lista; <code>.prepend()</code> agrega al principio.
+                <code>.empty()</code> elimina todos sus elementos internos.
+            </p>
+            <div class="lab-escenario">
+                <label for="nuevaTarea">Nueva actividad</label>
+                <input id="nuevaTarea" type="text" placeholder="Escriba una actividad" maxlength="80" autocomplete="off">
+                <div class="botonera">
+                    <button type="button" class="btn btn-primary" id="btnAgregarFinal">Agregar al final</button>
+                    <button type="button" class="btn btn-accent" id="btnAgregarInicio">Agregar al inicio</button>
+                    <button type="button" class="btn btn-outline" id="btnVaciarLista">Vaciar lista</button>
+                </div>
+                <p id="estadoLista" class="ayuda-estado" role="status">Escriba una actividad y seleccione dónde agregarla.</p>
+                <ol id="listaTareas" class="lista-tareas">
+                    <li>Revisar estructura HTML</li>
+                    <li>Aplicar estilos CSS</li>
+                </ol>
+            </div>
+            <div class="lab-referencia">Código: <code>js/app.js</code> → DEMOSTRACIÓN 03 · Métodos: <code>.append()</code>,
+                <code>.prepend()</code>, <code>.empty()</code>
+            </div>
+        </section>
+
+        <!-- 04: CSS en línea generado con jQuery -->
+        <section id="ejemplo-css" class="lab-panel" aria-labelledby="titulo-css">
+            <div class="lab-encabezado"><span class="lab-numero">04</span>
+                <div>
+                    <p class="lab-categoria">Estilos visuales</p>
+                    <h2 id="titulo-css">Cambiar CSS desde jQuery</h2>
+                </div>
+            </div>
+            <p><code>.css()</code> cambia propiedades de estilo en línea. También permite consultar el valor calculado de una
+                propiedad.</p>
+            <div class="lab-escenario">
+                <div id="tarjetaEstilo" class="tarjeta-prueba">Esta tarjeta cambiará su aspecto.</div>
+                <div class="botonera">
+                    <button class="btn btn-primary" type="button" id="btnFondo">Cambiar fondo y texto</button>
+                    <button class="btn btn-outline" type="button" id="btnBorde">Agregar borde</button>
+                    <button class="btn btn-secondary" type="button" id="btnRestaurarCss">Restablecer</button>
+                </div>
+            </div>
+            <div class="lab-referencia">Código: <code>js/app.js</code> → DEMOSTRACIÓN 04 · Método: <code>.css()</code></div>
+        </section>
+
+         <!-- 05: Trabajar con clases definidas en CSS -->
+        <section id="ejemplo-clases" class="lab-panel" aria-labelledby="titulo-clases">
+            <div class="lab-encabezado"><span class="lab-numero">05</span>
+                <div>
+                    <p class="lab-categoria">CSS reutilizable</p>
+                    <h2 id="titulo-clases">Agregar, quitar y alternar clases</h2>
+                </div>
+            </div>
+            <p>Las clases separan el diseño de la lógica: jQuery cambia una clase y CSS define el aspecto.</p>
+            <div class="lab-escenario">
+                <div id="tarjetaClases" class="tarjeta-prueba">Elemento de prueba para la clase <code>.destacada</code>.</div>
+                <div class="botonera">
+                    <button class="btn btn-primary" type="button" id="btnAgregarClase">addClass()</button>
+                    <button class="btn btn-outline" type="button" id="btnQuitarClase">removeClass()</button>
+                    <button class="btn btn-accent" type="button" id="btnAlternarClase">toggleClass()</button>
+                </div>
+            </div>
+            <div class="lab-referencia">Código: <code>js/app.js</code> → DEMOSTRACIÓN 05 · Métodos: <code>.addClass()</code>,
+                <code>.removeClass()</code>, <code>.toggleClass()</code></div>
+        </section>
+
+        <!-- 06: Cambiar y leer atributos HTML -->
+        <section id="ejemplo-atributos" class="lab-panel" aria-labelledby="titulo-atributos">
+            <div class="lab-encabezado"><span class="lab-numero">06</span>
+                <div>
+                    <p class="lab-categoria">Atributos HTML</p>
+                    <h2 id="titulo-atributos">Leer y modificar attr()</h2>
+                </div>
+            </div>
+            <p><code>.attr()</code> permite consultar o asignar atributos del elemento, como <code>title</code> o
+                <code>aria-label</code>.</p>
+            <div class="lab-escenario">
+                <div class="enlace-demostracion"><a id="enlaceAtributo" href="#ejemplo-atributos"
+                        title="Enlace con título original">Enlace de demostración</a></div>
+                <div class="botonera">
+                    <button class="btn btn-primary" type="button" id="btnCambiarAtributo">Cambiar atributo title</button>
+                    <button class="btn btn-outline" type="button" id="btnLeerAtributo">Leer atributo title</button>
+                </div>
+                <p id="salidaAtributo" role="status" class="ayuda-estado">El atributo title comienza con un valor original.</p>
+            </div>
+            <div class="lab-referencia">Código: <code>js/app.js</code> → DEMOSTRACIÓN 06 · Método: <code>.attr()</code></div>
+        </section>
+
+        <!-- 07: Cambiar propiedades DOM -->
+        <section id="ejemplo-propiedades" class="lab-panel" aria-labelledby="titulo-propiedades">
+            <div class="lab-encabezado"><span class="lab-numero">07</span>
+                <div>
+                    <p class="lab-categoria">Propiedades de controles</p>
+                    <h2 id="titulo-propiedades">Habilitar y bloquear campos</h2>
+                </div>
+            </div>
+            <p><code>.prop()</code> maneja estados como <code>disabled</code> y <code>checked</code>. Para estos estados es
+                preferible a <code>.attr()</code>.</p>
+            <div class="lab-escenario">
+                <label for="campoEditable">Campo de práctica</label>
+                <input id="campoEditable" type="text" placeholder="Puede escribir aquí" autocomplete="off">
+                <div class="botonera">
+                    <button class="btn btn-primary" type="button" id="btnDeshabilitar">Deshabilitar</button>
+                    <button class="btn btn-outline" type="button" id="btnHabilitar">Habilitar</button>
+                </div>
+                <p class="ayuda-estado" id="estadoCampo" role="status">Estado actual: habilitado.</p>
+            </div>
+            <div class="lab-referencia">Código: <code>js/app.js</code> → DEMOSTRACIÓN 07 · Método: <code>.prop()</code></div>
+        </section>
+
+        <!-- 08: Mostrar u ocultar elementos -->
+        <section id="ejemplo-visibilidad" class="lab-panel" aria-labelledby="titulo-visibilidad">
+            <div class="lab-encabezado"><span class="lab-numero">08</span>
+                <div>
+                    <p class="lab-categoria">Visibilidad de elementos</p>
+                    <h2 id="titulo-visibilidad">Mostrar, ocultar y alternar</h2>
+                </div>
+            </div>
+            <p>Con <code>.hide()</code>, <code>.show()</code> y <code>.toggle()</code> cambia la visibilidad de un elemento sin
+                eliminarlo del documento.</p>
+            <div class="lab-escenario">
+                <div id="panelVisible" class="tarjeta-prueba tarjeta-visible">Este contenido puede mostrarse u ocultarse.</div>
+                <div class="botonera">
+                    <button class="btn btn-primary" type="button" id="btnMostrar">Mostrar</button>
+                    <button class="btn btn-outline" type="button" id="btnOcultar">Ocultar</button>
+                    <button class="btn btn-accent" type="button" id="btnAlternarVisibilidad">Alternar</button>
+                </div>
+            </div>
+            <div class="lab-referencia">Código: <code>js/app.js</code> → DEMOSTRACIÓN 08 · Métodos: <code>.show()</code>,
+                <code>.hide()</code>, <code>.toggle()</code></div>
+        </section>
+        
+        <section class="cierre-laboratorio">
+            <h2>Comprobación del aprendizaje</h2>
+            <p>Explique qué elemento selecciona cada instrucción, qué evento inicia la ejecución, qué función modifica la página
+                y cuál sería el resultado observable.</p>
+            <p class="cierre-nombre">Desafío sugerido: agregue un botón para restaurar el mensaje de la demostración 01 y otro
+                para contar las actividades de la demostración 03.</p>
+        </section>
+        </main>
+        
+        <footer class="site-footer">
+            <div class="container footer-interior"><span>SC-502 · Ambiente Web Cliente/Servidor · Semana
+                    11</span><span>Ejercicio local, sin conexión a backend</span></div>
+        </footer>
+        <!-- Se carga primero la biblioteca y después nuestro código. Ambos archivos son locales. -->
+
+        
+
+    
+    </main>
+
+    
+
+
+    <script src="./js/jquery-4.1.0.min.js"></script>
+    <script src="./js/app.js"></script>
+</body>
+</html>

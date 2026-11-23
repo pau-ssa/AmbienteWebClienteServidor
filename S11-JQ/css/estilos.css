@@ -1,0 +1,49 @@
+.marca { display: inline-flex; align-items: center; text-decoration: none; }
+.marca-logo { width: 158px; height: 66px; object-fit: contain; }
+.curso-identificador { color: var(--fid-primary); font-size: .85rem; font-weight: 750; letter-spacing: .075em; }
+.hero-interior { padding-block: 3rem 3.25rem; }
+.course-header { background: linear-gradient(130deg, var(--fid-primary-deep),var(--fid-primary) 78%,#187b91); }
+.course-header h1 { margin-bottom: .85rem; }
+.hero-bajada { max-width: 720px; font-size: 1.12rem; line-height: 1.7; }
+.hero-etiquetas { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.25rem; }
+.hero-etiquetas span { border: 1px solid rgba(255,255,255,.38); border-radius: 999px; padding: .23rem .7rem; font-size: .83rem; }
+.contenido-principal { padding-top: 2rem; padding-bottom: 3.5rem; }
+.intro-laboratorio { display: grid; grid-template-columns: 1fr; gap: 1.4rem; align-items: center; margin-bottom: 1.25rem; }
+.eyebrow { color: var(--fid-accent-dark); font-size: .78rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+.intro-laboratorio h2 { font-size: clamp(1.5rem,3vw,1.9rem); }
+.codigo-ejemplo { overflow: hidden; border: 1px solid #d7e2ee; border-radius: .75rem; background: #fff; box-shadow: var(--fid-shadow-sm); }
+.codigo-titulo { padding: .65rem .95rem; background: #eaf1f8; color: var(--fid-primary-dark); font-size: .8rem; font-weight: 750; }
+.codigo-ejemplo pre { margin: 0; padding: 1.15rem; border-radius: 0; font-size: .86rem; }
+.codigo-desglose { display: flex; flex-wrap: wrap; gap: .6rem .85rem; padding: .75rem .95rem; font-size: .78rem; color: var(--fid-gray-700); }
+.indice-lab { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.65rem; }
+.indice-lab a { padding: .45rem .85rem; border: 1px solid #c8d8e9; border-radius: .55rem; background: #fff; font-size: .84rem; font-weight: 700; text-decoration: none; }
+.indice-lab a:hover,.indice-lab a:focus-visible { color: white; background: var(--fid-primary); }
+.lab-panel { margin: 1.4rem 0; padding: clamp(1.2rem,2vw,1.8rem); border: 1px solid #d8e2ed; border-top: 4px solid var(--fid-primary); border-radius: .85rem; background: #fff; box-shadow: var(--fid-shadow-sm); scroll-margin-top: 1.5rem; }
+.lab-panel > p { color: var(--fid-gray-700); }
+.lab-encabezado { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: .85rem; }
+.lab-numero { display: grid; width: 2.8rem; min-width: 2.8rem; height: 2.8rem; place-items: center; border-radius: .6rem; color: #fff; background: var(--fid-primary); font-weight: 800; font-size: 1rem; }
+.lab-categoria { margin: 0 0 .14rem; color: var(--fid-accent-dark); font-size: .76rem; font-weight: 800; letter-spacing: .085em; text-transform: uppercase; }
+.lab-encabezado h2 { margin: 0; font-size: clamp(1.3rem,2.6vw,1.55rem); }
+.lab-escenario { margin-top: 1rem; padding: 1.1rem 1.25rem; border: 1px solid #dbe6ef; border-radius: .65rem; background: #f8fbfd; }
+.lab-escenario input { max-width: 610px; }
+.salida-destacada { margin: 0 0 1rem; padding: .85rem 1rem; border-radius: .5rem; background: #eaf1f8; color: var(--fid-primary-dark); font-weight: 700; }
+.resultado-html { margin-bottom: 1rem; padding: .85rem 1rem; border: 1px dashed #a9bfd4; border-radius: .5rem; background: #fff; }
+.botonera { display: flex; flex-wrap: wrap; gap: .65rem; margin: 1rem 0 .25rem; }
+.botonera .btn { cursor: pointer; }
+.botonera .btn:focus-visible { outline: 3px solid #20b8c7; outline-offset: 2px; }
+.lab-referencia { margin-top: .95rem; color: var(--fid-gray-700); font-size: .82rem; }
+.saludo { margin-top: 1rem; margin-bottom: 0; }
+.ayuda-estado { margin: .85rem 0 .45rem; color: var(--fid-gray-700); font-size: .9rem; }
+.lista-tareas { display: grid; gap: .45rem; margin: .65rem 0 0; padding: .15rem .25rem .15rem 2.25rem; }
+.lista-tareas li { padding: .55rem .7rem; border: 1px solid #d7e2ee; border-radius: .4rem; background: #fff; }
+.tarjeta-prueba { padding: 1.2rem; border: 1px solid #c2d1df; border-radius: .6rem; background: white; color: #273a4e; font-weight: 650; transition: background-color 130ms ease, border 130ms ease; }
+.tarjeta-prueba.destacada { border: 2px solid #0d407c; background: #dceaf8; color: var(--fid-primary-dark); box-shadow: 0 0 0 4px rgba(32,184,199,.13); }
+.enlace-demostracion { padding: .5rem 0 .7rem; }
+.enlace-demostracion a { font-weight: 700; }
+.tarjeta-visible { background: #eaf1f8; }
+.cierre-laboratorio { margin-top: 2rem; padding: 1.4rem 1.6rem; border-radius: .7rem; border: 1px solid #d0e0ee; background: #eaf1f8; }
+.cierre-laboratorio h2 { font-size: 1.35rem; }
+.cierre-nombre { margin-bottom: 0; }
+.footer-interior { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .9rem; }
+@media (min-width: 900px) { .intro-laboratorio { grid-template-columns: 1.05fr .95fr; } }
+@media (max-width: 600px) { .hero-interior { padding-block: 2rem 2.2rem; } .curso-identificador { font-size: .72rem; } .marca-logo { width: 125px; } .lab-escenario { padding: 1rem; } .botonera .btn { width: 100%; } }
