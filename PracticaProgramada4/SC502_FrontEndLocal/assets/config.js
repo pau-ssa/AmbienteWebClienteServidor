@@ -1,0 +1,1 @@
+window.CONFIG = { api: 'http://localhost/SC502_Backend_MVC_P4/public/index.php', stage: 3 };
