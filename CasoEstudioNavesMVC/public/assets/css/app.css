@@ -1,0 +1,32 @@
+/* Complementos de interfaz. La hoja institucional se conserva sin cambios. */
+.app-shell { display: flex; flex-direction: column; min-height: 100vh; }
+.app-main { flex: 1; min-height: 0; padding-block: 2rem; }
+.app-navbar { min-height: 4.5rem; flex-wrap: wrap; padding-block: .65rem; }
+.app-brand { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; color: var(--fid-primary-dark); line-height: 1.25; }
+.app-brand small { display: block; color: var(--fid-gray-700); margin-top: .2rem; }
+.brand-mark { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: .55rem; background: var(--fid-primary); color: #fff; font-weight: 700; letter-spacing: .08em; }
+.app-course { font-size: .875rem; color: var(--fid-gray-700); }
+.login-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; max-width: 980px; margin: 2rem auto; }
+.login-intro { background: linear-gradient(140deg, var(--fid-primary-deep), var(--fid-primary)); color: #fff; border-radius: var(--fid-radius-lg); padding: clamp(1.5rem, 5vw, 3rem); display: flex; flex-direction: column; justify-content: center; }
+.login-intro h1 { color: #fff; font-size: clamp(1.8rem, 4vw, 2.7rem); }
+.login-intro .course-kicker { color: #b9edf2; }
+.intro-rule { height: 3px; width: 4rem; background: var(--fid-accent); margin: 1rem 0 1.5rem; }
+.login-card { align-self: center; }
+.login-card .card-body { padding: clamp(1.25rem, 4vw, 2rem); }
+.login-card .course-kicker { color: var(--fid-primary); }
+.login-card h2 { font-size: 1.65rem; }
+.password-toggle { margin-top: .55rem; }
+.login-help { margin: 1.25rem 0 0; color: var(--fid-gray-700); }
+.dashboard-hero { border-radius: var(--fid-radius-lg); background: linear-gradient(125deg, var(--fid-primary-deep), var(--fid-primary)); color: #fff; padding: clamp(1.5rem, 5vw, 3rem); }
+.dashboard-hero h1 { color: #fff; }
+.dashboard-hero .course-kicker { color: #b9edf2; }
+.workspace-card h2 { font-size: 1.4rem; }
+.app-footer { margin-top: 0; background: #fff; border-top: var(--fid-border); padding-block: 1rem; color: var(--fid-gray-700); font-size: .85rem; }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; }
+.app-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.error-card { max-width: 760px; margin-inline: auto; }
+.diag-list td:first-child { width: 27%; }
+.diag-list td:nth-child(2) { width: 20%; }
+.diag-ok { color: var(--fid-success); font-weight: 700; }
+.diag-fail { color: var(--fid-danger); font-weight: 700; }
+@media (min-width: 780px) { .login-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 0; } .login-intro { border-radius: var(--fid-radius-lg) 0 0 var(--fid-radius-lg); } .login-card { align-self: stretch; display: flex; align-items: center; border-radius: 0 var(--fid-radius-lg) var(--fid-radius-lg) 0; } .login-card .card-body { width: 100%; } }

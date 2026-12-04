@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de instalación XAMPP | SC-502</title>
+<link rel="stylesheet" href="../public/assets/css/ort-fidelitas.css">
+<style>
+.site-header .navbar{flex-wrap:wrap;padding-block:.75rem}.guide-main a{overflow-wrap:anywhere}.guide-nav{position:static;padding-block:.75rem}.guide-nav .nav{gap:.25rem}.guide-main{max-width:960px}.guide-main section{margin-block:1.6rem}.guide-main h2{font-size:1.55rem}.guide-main h3{font-size:1.15rem}.guide-main li{margin-bottom:.4rem}.guide-main code{overflow-wrap:anywhere}.guide-main pre code{overflow-wrap:normal}.guide-footer{margin-top:2rem;padding-block:1.25rem;border-top:var(--fid-border);color:var(--fid-gray-700)}.steps td:first-child{width:3rem;text-align:center}.credentials code{font-size:1rem}.guide-main .card-header h2{margin:0}.guide-main .card-body > :last-child{margin-bottom:0}.guide-main .card{overflow:visible}@media print{.course-header{background:#fff;color:#000}.course-header h1,.course-header p{color:#000}.guide-main section{margin:1rem 0}.guide-main .card{break-inside:auto}.guide-main pre{color:#000;background:#eee;white-space:pre-wrap}.guide-main pre code{color:#000}.guide-footer{margin:0}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="site-header"><div class="container navbar"><strong>Universidad Fidélitas</strong><span>Ingeniería en Sistemas de Computación</span></div></header>
+<div class="course-header"><div class="container"><p class="course-kicker">SC-502 · Ambiente Web Cliente/Servidor · Caso de estudio #2</p><h1>Instalación del proyecto base en XAMPP</h1><p class="mb-0">Administración de Naves Espaciales | Guía técnica para el estudiante</p></div></div>
+<nav class="container guide-nav no-print" aria-label="Contenido de la guía"><ul class="nav"><li><a class="nav-link" href="#alcance">Alcance</a></li><li><a class="nav-link" href="#instalacion">Instalación</a></li><li><a class="nav-link" href="#pruebas">Verificación</a></li><li><a class="nav-link" href="#estructura">Estructura MVC</a></li><li><a class="nav-link" href="#errores">Solución de errores</a></li></ul></nav>
+<main id="contenido" class="container guide-main">
+<section id="alcance" class="card"><div class="card-header"><h2>1. Alcance de la base suministrada</h2></div><div class="card-body">
+<p>El proyecto <code>CasoEstudioNavesMVC</code> es el punto de partida del caso de estudio. Incluye un inicio de sesión que consulta una base de datos MySQL mediante PDO, un dashboard de bienvenida, un layout compartido, enrutamiento HTTP, estilos institucionales y JavaScript externo para mostrar u ocultar la contraseña.</p>
+<div class="alert alert-warning"><strong>Importante:</strong> la versión base no administra sesiones. El dashboard puede abrirse directamente por su URL. Volver al login no equivale a cerrar una sesión. Esta es una limitación deliberada del ejercicio; no publique la aplicación en Internet ni utilice credenciales personales.</div>
+<p>El script SQL suministrado crea <strong>solamente</strong> la base <code>CasoEstudioNavesAuth</code> y el usuario de laboratorio. No crea <code>CasoEstudioNaves</code>, no crea <code>NavesSistema</code>, no inserta los datos de naves y no incorpora los módulos evaluados. Mantenga la base de autenticación al desarrollar el caso de estudio.</p>
+</div></section>
+<section class="card"><div class="card-header"><h2>2. Requisitos del entorno</h2></div><div class="card-body">
+<ul><li>XAMPP con Apache, MySQL o MariaDB y phpMyAdmin, instalado localmente.</li><li>PHP 8.0 o superior, con la extensión <code>pdo_mysql</code> habilitada.</li><li>Navegador web y editor de código, por ejemplo Visual Studio Code.</li><li>Permisos para copiar archivos en <code>htdocs</code> y crear bases de datos.</li></ul>
+<p>La guía utiliza Windows y la ruta predeterminada <code>C:\xampp</code>. Si XAMPP se encuentra en otra ubicación, adapte la ruta. No se requiere Composer, Node.js, Docker, CDN ni conexión a Internet una vez instalado XAMPP.</p>
+</div></section>
+<section id="instalacion" class="card"><div class="card-header"><h2>3. Instalación paso a paso</h2></div><div class="card-body">
+<h3>Paso 1. Extraer y copiar el proyecto</h3><p>Extraiga el ZIP completo. Copie la carpeta <code>CasoEstudioNavesMVC</code> dentro de <code>C:\xampp\htdocs\</code>. No copie únicamente <code>public</code>: el proyecto necesita las demás carpetas.</p>
+<pre><code>C:\xampp\htdocs\CasoEstudioNavesMVC\
+    app\
+    config\
+    database\
+    docs\
+    public\
+    index.php
+    LEEME.txt</code></pre>
+<p>Conserve los archivos ocultos <code>.htaccess</code>, incluidos en el ZIP. Evite una carpeta duplicada como <code>...\CasoEstudioNavesMVC\CasoEstudioNavesMVC\</code>.</p>
+<h3>Paso 2. Iniciar los servicios</h3><p>Abra XAMPP Control Panel. Presione <strong>Start</strong> en Apache y MySQL. Ambos servicios deben mantenerse iniciados. Abra <a href="http://localhost/">http://localhost/</a> para comprobar Apache.</p>
+<h3>Paso 3. Importar la base de autenticación</h3><ol><li>Abra <a href="http://localhost/phpmyadmin/">http://localhost/phpmyadmin/</a>.</li><li>En la pantalla principal de phpMyAdmin, seleccione la pestaña <strong>Importar</strong>.</li><li>Seleccione el archivo <code>database/01_autenticacion_base.sql</code> de la carpeta del proyecto.</li><li>Conserve el formato SQL y ejecute la importación.</li><li>Compruebe en el panel izquierdo que existe <code>CasoEstudioNavesAuth</code>, que contiene la tabla <code>Usuarios</code> y un usuario denominado <code>estudiante</code>.</li></ol>
+<div class="alert alert-info"><strong>La importación no requiere crear manualmente la base de autenticación.</strong> El script la crea por sí mismo si no existe. Puede importarse nuevamente sin duplicar el usuario ni eliminar datos. Si se modificó la contraseña de ese usuario, la reimportación no la sobrescribe.</div>
+<h3>Paso 4. Revisar la configuración de conexión</h3><p>Abra <code>config/database.php</code> desde su editor. La configuración predeterminada para XAMPP es:</p>
+<div class="table-responsive"><table class="table table-striped"><thead><tr><th>Parámetro</th><th>Valor inicial</th></tr></thead><tbody><tr><td>host</td><td><code>127.0.0.1</code></td></tr><tr><td>port</td><td><code>3306</code></td></tr><tr><td>database</td><td><code>CasoEstudioNavesAuth</code></td></tr><tr><td>username</td><td><code>root</code></td></tr><tr><td>password</td><td>Cadena vacía (<code>''</code>)</td></tr><tr><td>charset</td><td><code>utf8mb4</code></td></tr></tbody></table></div>
+<p>Si configuró una contraseña de MySQL o un puerto distinto, cambie únicamente los valores correspondientes. Estas son credenciales del motor de base de datos, no las del formulario de login. No cambie el nombre de la base de autenticación a <code>CasoEstudioNaves</code>.</p>
+<h3>Paso 5. Ejecutar el diagnóstico</h3><p>Abra <a href="http://localhost/CasoEstudioNavesMVC/public/diagnostico.php">http://localhost/CasoEstudioNavesMVC/public/diagnostico.php</a>. Verifique que PHP, PDO MySQL, conexión, usuario y credencial inicial aparecen como <strong>Correcto</strong>. Si una comprobación está pendiente, consulte la sección de errores antes de continuar.</p>
+<h3>Paso 6. Abrir la aplicación</h3><p>Abra <a href="http://localhost/CasoEstudioNavesMVC/">http://localhost/CasoEstudioNavesMVC/</a>. El acceso inicial redirige a <code>public/index.php</code>. También puede abrir directamente <a href="http://localhost/CasoEstudioNavesMVC/public/index.php">http://localhost/CasoEstudioNavesMVC/public/index.php</a>.</p>
+<div class="panel credentials"><h3>Credenciales de laboratorio</h3><p>Usuario: <code>estudiante</code></p><p class="mb-0">Contraseña: <code>Fidelitas2026!</code></p></div>
+<p class="mt-4">Presione <strong>Ingresar</strong>. Si las credenciales son correctas, el navegador muestra el panel principal con el mensaje de bienvenida.</p>
+</div></section>
+<section id="pruebas" class="card"><div class="card-header"><h2>4. Verificación antes de comenzar</h2></div><div class="card-body">
+<div class="table-responsive"><table class="table table-striped steps"><thead><tr><th>Id</th><th>Prueba</th><th>Resultado esperado</th></tr></thead><tbody>
+<tr><td>01</td><td>Abrir la URL inicial.</td><td>Se visualiza el login con estilos institucionales.</td></tr>
+<tr><td>02</td><td>Mostrar y ocultar la contraseña.</td><td>El botón alterna la visibilidad sin enviar el formulario.</td></tr>
+<tr><td>03</td><td>Ingresar una contraseña incorrecta.</td><td>Se muestra el mensaje de credenciales incorrectas, sin acceder al panel a través del login.</td></tr>
+<tr><td>04</td><td>Ingresar las credenciales correctas.</td><td>Se abre el panel principal con el mensaje de bienvenida.</td></tr>
+<tr><td>05</td><td>Seleccionar Volver al login.</td><td>Regresa al formulario. Todavía no existe cierre de sesión.</td></tr>
+<tr><td>06</td><td>Abrir <code>public/index.php?route=dashboard</code> directamente.</td><td>El panel se abre. Es una condición intencional de la base sin sesiones, no una medida de seguridad.</td></tr>
+<tr><td>07</td><td>Ejecutar el diagnóstico local.</td><td>Todas las comprobaciones indican Correcto.</td></tr>
+<tr><td>08</td><td>Solicitar <code>public/index.php?route=inexistente</code>.</td><td>Se presenta un mensaje de ruta no encontrada (HTTP 404).</td></tr>
+</tbody></table></div>
+<p>Estas pruebas verifican la instalación de la base docente; no sustituyen la evaluación de los módulos nuevos.</p>
+</div></section>
+<section id="estructura" class="card"><div class="card-header"><h2>5. Organización del proyecto</h2></div><div class="card-body">
+<pre><code>CasoEstudioNavesMVC/
+├── index.php
+├── app/
+│   ├── bootstrap.php
+│   ├── Controllers/
+│   │   ├── LoginController.php
+│   │   └── DashboardController.php
+│   ├── Core/
+│   │   ├── Database.php
+│   │   ├── Router.php
+│   │   ├── View.php
+│   │   └── helpers.php
+│   ├── Models/
+│   │   └── LoginModel.php
+│   └── Views/
+│       ├── login/login.php
+│       ├── dashboard/dashboard.php
+│       ├── errors/error.php
+│       └── layouts/layout.php
+├── config/database.php
+├── database/01_autenticacion_base.sql
+├── docs/instalacion-xampp.html
+├── public/
+│   ├── index.php
+│   ├── diagnostico.php
+│   └── assets/
+│       ├── css/ort-fidelitas.css
+│       ├── css/app.css
+│       └── js/app.js
+└── LEEME.txt</code></pre>
+<div class="table-responsive"><table class="table"><thead><tr><th>Elemento</th><th>Responsabilidad</th></tr></thead><tbody><tr><td><code>public/index.php</code></td><td>Punto de entrada de solicitudes y registro de rutas.</td></tr><tr><td><code>app/bootstrap.php</code></td><td>Carga las clases comunes y dependencias.</td></tr><tr><td><code>Controllers/</code></td><td>Recibe solicitudes y coordina la respuesta.</td></tr><tr><td><code>Models/</code></td><td>Accede a datos y realiza operaciones del modelo.</td></tr><tr><td><code>Views/</code></td><td>Presenta la información mediante HTML y PHP.</td></tr><tr><td><code>Core/</code></td><td>Infraestructura de conexión, rutas, vistas y utilidades.</td></tr><tr><td><code>config/database.php</code></td><td>Configuración local de la conexión PDO.</td></tr><tr><td><code>public/assets/</code></td><td>Estilos y JavaScript externo.</td></tr><tr><td><code>database/</code></td><td>Script de instalación de la autenticación.</td></tr></tbody></table></div>
+<h3>Flujo del login</h3><p><code>Navegador → public/index.php → Router → LoginController → LoginModel → Database → MySQL</code>. El modelo comprueba la contraseña con <code>password_verify()</code>. El controlador redirige al dashboard cuando las credenciales son válidas.</p>
+<h3>Cómo incorporar nuevos componentes</h3><p>Conserve la organización existente: clases en sus carpetas, dependencias en <code>app/bootstrap.php</code>, rutas en <code>public/index.php</code>, enlaces en <code>app/Views/layouts/layout.php</code> y JavaScript en <code>public/assets/js/</code>. La clase <code>Database</code> admite indicar el nombre de otra base desde código o configuración, sin cambiar la conexión predeterminada del login. El diseño de las operaciones nuevas corresponde al estudiante, conforme al requerimiento oficial.</p>
+</div></section>
+<section id="errores" class="card"><div class="card-header"><h2>6. Solución de problemas frecuentes</h2></div><div class="card-body">
+<div class="table-responsive"><table class="table table-striped"><thead><tr><th>Síntoma</th><th>Acción</th></tr></thead><tbody>
+<tr><td>Apache no inicia.</td><td>Revise el registro de Apache en XAMPP. Compruebe si otro servicio ocupa los puertos 80 o 443. Si usa el puerto 8080, sustituya <code>localhost</code> por <code>localhost:8080</code> en las URL de esta guía.</td></tr>
+<tr><td>MySQL no inicia o no conecta.</td><td>Revise el registro de MySQL y el puerto configurado. Si usa 3307, ajuste <code>port</code> en <code>config/database.php</code>. No elimine archivos de datos para resolver un conflicto.</td></tr>
+<tr><td>404 al abrir la aplicación.</td><td>Verifique que la carpeta esté dentro de <code>htdocs</code> y que el nombre no esté duplicado. Pruebe la URL directa a <code>public/index.php</code>.</td></tr>
+<tr><td>PDO MySQL pendiente.</td><td>En el Control Panel de XAMPP, abra el archivo <code>php.ini</code> de Apache. Verifique que la extensión <code>pdo_mysql</code> esté habilitada y reinicie Apache.</td></tr>
+<tr><td>Conexión pendiente o error HTTP 500 al ingresar.</td><td>Confirme que MySQL esté iniciado, el script importado y los parámetros de conexión sean correctos. Consulte el registro de errores de Apache/PHP.</td></tr>
+<tr><td>Tabla o usuario pendiente.</td><td>Importe el archivo SQL desde phpMyAdmin y confirme que la tabla <code>Usuarios</code> y el usuario inicial existan en la base de autenticación.</td></tr>
+<tr><td>Credencial inicial pendiente.</td><td>Verifique que esté utilizando el archivo SQL original. Si modificó el usuario, restaure la credencial de laboratorio de forma controlada en una instalación local. No elimine otras bases de datos.</td></tr>
+<tr><td>El login se ve sin estilos o el botón no funciona.</td><td>Confirme que se copió toda la carpeta <code>public/assets</code>. Abra las herramientas de desarrollo del navegador y revise la pestaña Red y la consola.</td></tr>
+</tbody></table></div>
+<p class="small">Los archivos <code>.htaccess</code> restringen el acceso HTTP a las carpetas internas si Apache tiene habilitado el uso de dichas reglas. La aplicación está concebida para localhost, no para despliegue público.</p>
+</div></section>
+<section class="callout"><h2>7. Antes de desarrollar</h2><p class="mb-0">Compruebe que la base suministrada funciona en su equipo. Conserve una copia original y trabaje sobre otra copia. Consulte el requerimiento del caso de estudio para implementar los módulos, los datos de naves y los demás criterios evaluados.</p></section>
+</main>
+<footer class="guide-footer"><div class="container">Universidad Fidélitas | SC-502 Ambiente Web Cliente/Servidor | Guía del proyecto base</div></footer>
+</body>
+</html>
