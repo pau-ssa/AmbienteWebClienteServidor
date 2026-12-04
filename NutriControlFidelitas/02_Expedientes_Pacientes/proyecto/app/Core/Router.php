@@ -1,0 +1,54 @@
+<?php
+declare(strict_types=1);
+namespace App\Core;
+
+use Throwable;
+
+final class Router
+{
+    public static function dispatch(): void
+    {
+        $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+        $action = (string) ($_GET['action'] ?? 'inicio');
+        $routesGet = [
+            'inicio' => [\App\Controllers\InicioController::class, 'index'],
+            'pacientes' => [\App\Controllers\PacienteController::class, 'index'],
+            'ficha' => [\App\Controllers\PacienteController::class, 'ficha'],
+        ];
+        $routesPost = [
+
+        ];
+        try {
+            if (!in_array($method, ['GET', 'POST'], true)) {
+                throw new HttpError(405, 'Metodo HTTP no permitido.');
+            }
+            if ($method === 'POST') {
+                Csrf::verify();
+            }
+
+            $routes = $method === 'GET' ? $routesGet : $routesPost;
+            if (!isset($routes[$action])) {
+                throw new HttpError(404, 'Ruta no encontrada para este prototipo.');
+            }
+            [$class, $handler] = $routes[$action];
+            (new $class())->$handler();
+        } catch (HttpError $error) {
+            http_response_code($error->status);
+            header('X-Nutri-Error: ' . rawurlencode($error->getMessage()));
+            if ($method === 'POST') {
+                Response::json(['ok' => false, 'error' => $error->getMessage()], $error->status);
+            } else {
+                Response::fragment('shared/error', ['message' => $error->getMessage()]);
+            }
+        } catch (Throwable $error) {
+            error_log('NutriControl unhandled: ' . $error->getMessage());
+            http_response_code(500);
+            header('X-Nutri-Error: Error%20interno%20del%20servidor');
+            if ($method === 'POST') {
+                Response::json(['ok' => false, 'error' => 'Error interno del servidor.'], 500);
+            } else {
+                Response::fragment('shared/error', ['message' => 'Error interno del servidor.']);
+            }
+        }
+    }
+}

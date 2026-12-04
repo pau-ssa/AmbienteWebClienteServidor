@@ -1,0 +1,82 @@
+/* NutriControl SC-502: the server renders HTML and jQuery updates the shell. */
+/* This file evolves by prototype; the common AJAX engine is present in P01. */
+(function ($) {
+    'use strict';
+    const $content = $('#contenido');
+    const endpoint = 'index.php';
+
+    function showNotice(text, kind) {
+        const $notice = $('<div/>', {
+            'class': 'notice notice-' + (kind || 'success'),
+            text: text
+        });
+        $('#avisos').empty().append($notice);
+        $notice.hide().fadeIn(180);
+        window.setTimeout(function () { $notice.fadeOut(220); }, 4300);
+    }
+
+    function csrfToken() {
+        return $('meta[name="csrf-token"]').attr('content');
+    }
+
+    function displayFailure(jqXHR) {
+        let message = 'No se pudo comunicar con el servidor. Revise Apache y MySQL.';
+        const header = jqXHR.getResponseHeader('X-Nutri-Error');
+        if (header) {
+            message = decodeURIComponent(header);
+        }
+        if (jqXHR.responseJSON && jqXHR.responseJSON.error) {
+            message = jqXHR.responseJSON.error;
+        }
+        showNotice(message, 'danger');
+        if (jqXHR.status === 401 && Number($('body').data('stage')) >= 8) {
+            loadView('entrar_form');
+        }
+    }
+
+    function setActive(route) {
+        $('#app-nav .nav-link').removeClass('is-active').filter(function () {
+            return $(this).data('route') === route;
+        }).addClass('is-active');
+    }
+
+    function loadView(route, params) {
+        const query = $.extend({ajax: 1, action: route}, params || {});
+        $content.attr('aria-busy', 'true');
+        return $.ajax({url: endpoint, method: 'GET', data: query, dataType: 'html', cache: false})
+            .done(function (html) {
+                $content.html(html);
+                setActive(route);
+                $('#modal-root').empty();
+                $content.attr('aria-busy', 'false');
+            })
+            .fail(function (xhr) {
+                $content.attr('aria-busy', 'false');
+                displayFailure(xhr);
+            });
+    }
+
+    $(document).on('click', '.js-route', function (event) {
+        event.preventDefault();
+        const $button = $(this);
+        const options = {};
+        if ($button.attr('data-paciente-id')) options.paciente_id = $button.attr('data-paciente-id');
+        if ($button.attr('data-fecha')) options.fecha = $button.attr('data-fecha');
+        loadView(String($button.data('route')), options);
+    });
+
+    $(document).on('submit', '.js-filter-form', function (event) {
+        event.preventDefault();
+        const values = {};
+        $(this).serializeArray().forEach(function (field) { values[field.name] = field.value; });
+        loadView(String($(this).data('route')), values);
+    });
+
+
+
+    $(function () {
+        loadView(String($('body').data('default-route')));
+    });
+
+
+})(jQuery);
