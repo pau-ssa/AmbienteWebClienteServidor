@@ -1,17 +1,24 @@
 <?php
+declare(strict_types=1);
 
 final class LoginModel
 {
-    public function authenticate(string $username, string $password): bool
+    public function authenticate(string $username, string $password): ?array //lo cambie a un arreglo 
     {
         $pdo = Database::connect();
         $statement = $pdo->prepare(
-            'SELECT password_hash FROM Usuarios WHERE usuario = :usuario LIMIT 1'
+            'SELECT id, usuario, password_hash FROM Usuarios WHERE usuario = :usuario LIMIT 1'
         );
         $statement->execute(['usuario' => $username]);
         $user = $statement->fetch();
 
-        // La contraseña no se guarda en texto plano ni se compara en SQL.
-        return $user !== false && password_verify($password, $user['password_hash']);
+        if ($user === false || !password_verify($password, $user['password_hash'])) {
+            return null;
+        }
+
+        return [
+            'id'=>(int) $user['id'],
+            'usuario'=>(string) $user['usuario'],
+        ];
     }
 }

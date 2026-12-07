@@ -5,11 +5,18 @@ header('Content-Type: text/html; charset=UTF-8');
 header('Cache-Control: no-store');
 
 $router = new Router();
-$router->add('GET', 'login', LoginController::class, 'index');
-$router->add('POST', 'login', LoginController::class, 'authenticate');
+// Acceso: 'public' sin sesión | 'view' (default) vista protegida | 'json' solicitud fetch protegida
+$router->add('GET', 'login', LoginController::class, 'index', 'public');
+$router->add('POST', 'login', LoginController::class, 'authenticate', 'public');
 $router->add('GET', 'dashboard', DashboardController::class, 'index');
 
-// Las rutas de los nuevos módulos se agregarán en esta sección.
+$router->add('POST', 'logout', LoginController::class, 'logout');
+$router->add('GET', 'naves', NavesController::class, 'consulta');
+$router->add('GET', 'naves/asignacion', NavesController::class, 'asignacion');
+$router->add('GET', 'naves/listar', NavesController::class, 'listar', 'json');
+$router->add('GET', 'naves/disponibles', NavesController::class, 'disponibles', 'json');
+$router->add('POST','naves/asignar', NavesController::class, 'asignar', 'json');
+
 $route = $_GET['route'] ?? 'login';
 try {
     if (!is_string($route)) {

@@ -4,9 +4,9 @@ final class DashboardController
 {
     public function index(): void
     {
-        // Sin comprobación de sesión en la versión base, según el requerimiento.
+        // Ruta protegida:Router exige sesión válida antes de llegar aquí.Pero no hice cambios aca
         View::render('dashboard/dashboard', [
-            'title' => 'Panel principal', 'showMenu' => true
+            'title' => 'Panel principal', 'showMenu' => true, 'active' => 'inicio'
         ]);
     }
 }

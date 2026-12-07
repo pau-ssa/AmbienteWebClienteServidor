@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 
 final class LoginController
 {
@@ -20,14 +21,21 @@ final class LoginController
             $this->reject($username);
             return;
         }
-        if (!(new LoginModel())->authenticate($username, $password)) {
+        $user = (new LoginModel())->authenticate($username, $password);
+        if ($user === null) {
             $this->reject($username);
             return;
         }
-
-        // Base académica: autentica contra MySQL, pero NO crea una sesión.
-        // El dashboard queda sin protección hasta que se complete el caso de estudio.
+        // si auth sale bien se regenera el ID y guarda solo id/usuario
+        Auth::login($user);
         header('Location: index.php?route=dashboard', true, 303);
+        exit;
+    }
+
+    public function logout(): void
+    {
+        Auth::logout();
+        header('Location: index.php?route=login', true, 303);
         exit;
     }
 
@@ -35,8 +43,9 @@ final class LoginController
     {
         http_response_code(401);
         View::render('login/login', [
-            'title' => 'Inicio de sesión', 'username' => $username,
-            'error' => 'Credenciales incorrectas o incompletas.'
+            'title'=>'Inicio de sesión',
+            'username'=>$username,
+            'error'=>'Credenciales incorrectas o incompletas.'
         ]);
     }
 }

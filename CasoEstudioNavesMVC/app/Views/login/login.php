@@ -16,6 +16,7 @@
                 <div class="alert alert-danger" role="alert"><?= e($data['error']) ?></div>
             <?php endif; ?>
             <form action="index.php?route=login" method="post">
+                <input type="hidden" name="_token" value="<?= e(Csrf::token()) ?>">
                 <div class="form-group">
                     <label for="usuario">Usuario</label>
                     <input type="text" id="usuario" name="usuario" maxlength="50" autocomplete="username" required value="<?= e($data['username'] ?? '') ?>">

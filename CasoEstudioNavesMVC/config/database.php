@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 // Configuración local de XAMPP. No usar estas credenciales en producción.
 return [
     'host' => '127.0.0.1',
